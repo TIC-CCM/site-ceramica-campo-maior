@@ -12,6 +12,7 @@ export default function PublicSite() {
   const [settings, setSettings] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [logoBroken, setLogoBroken] = useState(false)
 
   useEffect(() => {
     let active = true
@@ -44,16 +45,19 @@ export default function PublicSite() {
       <header className="site-header">
         <div className="container site-header-inner">
           <div className="brand">
-            <img
-              className="brand-logo"
-              src={logoUrl}
-              alt={siteName}
-              onError={(e) => { e.currentTarget.style.display = 'none' }}
-            />
-            <div className="brand-text">
-              <strong>{siteName}</strong>
-              {tagline ? <span>{tagline}</span> : null}
-            </div>
+            {logoUrl && !logoBroken ? (
+              <img
+                className="brand-logo"
+                src={logoUrl}
+                alt={siteName}
+                onError={() => setLogoBroken(true)}
+              />
+            ) : (
+              <div className="brand-text">
+                <strong>{siteName}</strong>
+                {tagline ? <span>{tagline}</span> : null}
+              </div>
+            )}
           </div>
           {settings?.whatsapp ? (
             <a

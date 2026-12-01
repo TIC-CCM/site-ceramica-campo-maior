@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { supabase } from '../supabaseClient'
 import { BLOCK_TYPES, newBlockContent } from '../blocks'
 import BlockEditorCard from '../components/BlockEditorCard'
+import ImageField from '../components/ImageField'
 
 // ----------------------------------------------------------------
 // Tela de login
@@ -69,7 +70,7 @@ function AddBlockMenu({ onAdd }) {
 const SETTING_FIELDS = [
   { key: 'siteName', label: 'Nome da empresa', type: 'text' },
   { key: 'tagline', label: 'Slogan / Desde', type: 'text' },
-  { key: 'logoUrl', label: 'URL do logo', type: 'text' },
+  { key: 'logoUrl', label: 'Logo da empresa (aparece no topo do site)', type: 'image' },
   { key: 'whatsapp', label: 'WhatsApp (só números)', type: 'text' },
   { key: 'email', label: 'E-mail', type: 'text' },
   { key: 'instagram', label: 'Link do Instagram', type: 'text' },
@@ -99,16 +100,26 @@ function SettingsPanel({ settings, onSave }) {
     <details className="settings-panel">
       <summary>⚙️ Configurações do site (nome, logo, cores, contato)</summary>
       <div className="settings-grid">
-        {SETTING_FIELDS.map((f) => (
-          <label key={f.key} className="field">
-            <span>{f.label}</span>
-            {f.type === 'color' ? (
-              <input type="color" value={local[f.key] || '#000000'} onChange={(e) => set(f.key, e.target.value)} />
-            ) : (
-              <input type="text" value={local[f.key] || ''} onChange={(e) => set(f.key, e.target.value)} />
-            )}
-          </label>
-        ))}
+        {SETTING_FIELDS.map((f) => {
+          if (f.type === 'image') {
+            return (
+              <div key={f.key} className="field settings-logo">
+                <span>{f.label}</span>
+                <ImageField value={local[f.key]} onChange={(url) => set(f.key, url)} label="Enviar logo" />
+              </div>
+            )
+          }
+          return (
+            <label key={f.key} className="field">
+              <span>{f.label}</span>
+              {f.type === 'color' ? (
+                <input type="color" value={local[f.key] || '#000000'} onChange={(e) => set(f.key, e.target.value)} />
+              ) : (
+                <input type="text" value={local[f.key] || ''} onChange={(e) => set(f.key, e.target.value)} />
+              )}
+            </label>
+          )
+        })}
       </div>
       <button className="btn btn-primary btn-small" onClick={save} disabled={saving}>
         {saving ? 'Salvando...' : saved ? 'Salvo ✓' : 'Salvar configurações'}
