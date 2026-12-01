@@ -38,15 +38,19 @@ export default function PublicSite() {
 
   const siteName = settings?.siteName || 'Cerâmica Campo Maior'
   const tagline = settings?.tagline || 'desde 1983'
-  const logoUrl = settings?.logoUrl || '/logo.png'
+  const logoUrl = settings?.logoUrl || ''
+
+  // Sempre que o endereço do logo mudar, tentar carregar de novo
+  useEffect(() => { setLogoBroken(false) }, [logoUrl])
 
   return (
     <div className="site" style={style}>
       <header className="site-header">
         <div className="container site-header-inner">
           <div className="brand">
-            {logoUrl && !logoBroken ? (
+            {!loading && logoUrl && !logoBroken ? (
               <img
+                key={logoUrl}
                 className="brand-logo"
                 src={logoUrl}
                 alt={siteName}
