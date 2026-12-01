@@ -1,0 +1,9 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# SPA: qualquer rota cai no index.html (necessario para /admin funcionar)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

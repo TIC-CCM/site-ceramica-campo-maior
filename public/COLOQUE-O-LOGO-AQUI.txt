@@ -1,0 +1,6 @@
+Salve o logo da Cerâmica Campo Maior nesta pasta com o nome:
+
+    logo.png
+
+Assim ele aparece automaticamente no cabeçalho do site.
+(Você também pode trocar o logo depois pela URL em /admin > Configurações.)
