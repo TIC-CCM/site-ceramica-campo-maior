@@ -2,6 +2,11 @@
   command = "npm run build"
   publish = "dist"
 
+[build.environment]
+  # As variaveis VITE_ sao embutidas no site (publicas por natureza, como a chave anon do Supabase).
+  # Isto impede que o scanner de segredos da Netlify falhe o build por encontra-las no bundle.
+  SECRETS_SCAN_OMIT_KEYS = "VITE_SUPABASE_URL,VITE_SUPABASE_ANON_KEY"
+
 # SPA: qualquer rota cai no index.html (necessario para /admin funcionar)
 [[redirects]]
   from = "/*"
