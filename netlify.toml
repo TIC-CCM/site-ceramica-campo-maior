@@ -7,6 +7,10 @@
   # Isto impede que o scanner de segredos da Netlify falhe o build por encontra-las no bundle.
   SECRETS_SCAN_OMIT_KEYS = "VITE_SUPABASE_URL,VITE_SUPABASE_ANON_KEY"
 
+# Funcoes serverless (inclui o keep-alive agendado do Supabase).
+[functions]
+  directory = "netlify/functions"
+
 # SPA: qualquer rota cai no index.html (necessario para /admin funcionar)
 [[redirects]]
   from = "/*"
